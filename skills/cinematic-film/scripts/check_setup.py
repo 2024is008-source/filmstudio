@@ -13,6 +13,8 @@ import shutil
 import subprocess
 import sys
 
+from tts_say import local_voice_engine
+
 HERE = pathlib.Path(__file__).resolve().parent
 ok = True
 
@@ -60,7 +62,7 @@ if "skia" in mods:
     if any(resolve_typeface(r)[1].startswith("system default") for r in FONT_ROLES):
         print("     -> run get_fonts.py --project <folder> to fetch open-licensed replacements")
 
-voice = "say" if shutil.which("say") else "espeak-ng" if shutil.which("espeak-ng") else None
+voice = local_voice_engine()
 line("ok" if voice else "--", f"scratch voice: {voice}" if voice else "no local voice for scratch tracks",
      "" if voice else "optional: apt install espeak-ng, or use any TTS and save takes as WAV")
 

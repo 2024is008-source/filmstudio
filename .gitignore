@@ -2,4 +2,9 @@ node_modules/
 .DS_Store
 __pycache__/
 *.pyc
+/.venv/
+/.env
+/demo/
 shots/
+/projects/*/media/
+/projects/*/out/

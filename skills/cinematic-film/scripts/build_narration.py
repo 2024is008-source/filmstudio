@@ -82,8 +82,8 @@ def main():
     parts.append(silence(a.tail, "tail"))
     total = round(cursor + a.tail, 3)
 
-    lst = pdir / "concat.txt"
-    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    lst = work / "concat.txt"
+    lst.write_text("".join(f"file '{p.relative_to(work).as_posix()}'\n" for p in parts), encoding="utf-8")
     track = adir / "narration.m4a"
     # loudnorm resamples to 96 kHz internally; force 48 kHz back out (some players choke on 96 kHz AAC)
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),

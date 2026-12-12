@@ -74,7 +74,7 @@ def srt(timing, out):
     lines = []
     for i, c in enumerate(rows, 1):
         lines += [str(i), f"{ts(c['t0'])} --> {ts(min(c['t1'], total))}", " ".join(w for w, _ in c["words"]), ""]
-    pathlib.Path(out).write_text("\n".join(lines))
+    pathlib.Path(out).write_text("\n".join(lines), encoding="utf-8")
     print(f"srt: {out} ({len(rows)} cues)")
 
 
@@ -110,7 +110,7 @@ def main():
     with mp.get_context("spawn").Pool(k) as pool:
         for f0, f1, dt in pool.imap_unordered(worker, jobs):
             print(f"  frames {f0}-{f1}: {dt:.0f}s", flush=True)
-    lst = work / "list.txt"; lst.write_text("".join(f"file '{j[7].resolve()}'\n" for j in jobs))
+    lst = work / "list.txt"; lst.write_text("".join(f"file '{j[7].name}'\n" for j in jobs), encoding="utf-8")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst)]
     if a.audio:
         cmd += ["-i", str(rel(a.audio)), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]

@@ -35,8 +35,8 @@ def main():
         (dst / sub).mkdir(parents=True, exist_ok=True)
     if a.title:
         sp = dst / "script.json"
-        s = json.loads(sp.read_text()); s["title"] = a.title
-        sp.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
+        s = json.loads(sp.read_text(encoding="utf-8")); s["title"] = a.title
+        sp.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"created {dst} from {src.name}")
     print("next: write script.json, then  make_beats.py -> tts_say.py -> split_takes.py -> build_narration.py")
 

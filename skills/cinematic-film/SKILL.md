@@ -17,7 +17,7 @@ Built from a 5:22 documentary about Al Capone, then opened up to any subject. Th
 | `scripts/get_fonts.py` | Fetches open-licensed fonts (Bebas Neue, Homemade Apple) for any text role this machine lacks |
 | `scripts/new_project.py` | Starts a project from `assets/template/` (a runnable explainer), or the documentary example with `--example` |
 | `scripts/make_beats.py` | Writes `beats.md`, the table you approve; lints chronology, line length, digits in spoken text |
-| `scripts/tts_say.py` | Free scratch voice (macOS `say`, espeak-ng, or any TTS command) to time the film before the final voice |
+| `scripts/tts_say.py` | Free scratch voice (macOS `say`, espeak-ng, Windows Speech, or any TTS command) to time the film before the final voice |
 | `scripts/split_takes.py` | Cuts whole-section takes into one clip per line and flags suspect cuts |
 | `scripts/build_narration.py` | Joins the lines into `audio/narration.m4a` and `audio/timing.json`, which the film is built on |
 | `scripts/fetch_commons.py` | Searches Wikimedia Commons, downloads with licence and credit, refuses non-free files, writes `credits.md` |
@@ -25,11 +25,14 @@ Built from a 5:22 documentary about Al Capone, then opened up to any subject. Th
 | `scripts/prep_assets.py` | Grades every image into one look (black and white, sepia or natural colour); generates the board textures |
 | `scripts/engine.py` | The film engine: camera, spotlight, items, maps, looks, film finish |
 | `scripts/render.py` | Stills, contact strips, the cue list, and the parallel MP4 render |
+| `scripts/documentary.py` | Archive montage with scheduled cuts, still-image motion, credits, optional music and subtitles without narration |
 | `scripts/build_sfx.py` | Synthesises every sound effect from the cue list (no samples, nothing to license) |
 | `scripts/mix_soundtrack.py` | Voice, effects and optional music, ducked and loudness-normalised |
 | `scripts/burn_captions.py` | Burns one of four caption styles into the finished film and writes an SRT |
 
 Needs Python 3.9+, `pip install skia-python numpy pillow` (scipy optional) and ffmpeg. Run `scripts/check_setup.py` first; on Linux or Windows, also run `scripts/get_fonts.py` per project. All commands take `--project <folder>`.
+
+When the workspace has a `.venv`, use its Python for the film commands so they can find the installed packages.
 
 ## Pick the film
 
@@ -53,6 +56,15 @@ Mix freely: the looks are a board and a finish, and every item works on every lo
 7. **Nothing invented that looks real.** Real photos and documents get credits. A document drawn in code is labelled a recreation and quotes only words that were really written. AI images are fine for illustration, but never as evidence of a real event or a real person.
 
 ## Workflow
+
+In the FilmStudio checkout, use the root `filmstudio.py` workflow for archive montage. Run
+`plan` to search for real images and choose documentary evidence from the source records.
+Use `source` for Commons or `source-url` for a verified archive. If a specific explanatory
+shot needs an illustration, add it with `illustrate`, generate it with ImageGen, inspect it,
+then run `import-ai` with the selected image. The renderer labels imported AI art in the
+film and credits. Run `build` to download selected archive images and render the project.
+
+For a documentary without narration, schedule the shots and caption text in `timeline.json` and record the sources in `assets.json`. Render with `scripts/documentary.py`. The command writes an MP4, script, SRT and credits. Use `--preview 2` to review the first two shots before rendering the full runtime. Omit `music` from the timeline for a silent film.
 
 Stop for the user's approval at the four gates (marked **Gate**).
 

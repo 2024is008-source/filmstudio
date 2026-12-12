@@ -151,7 +151,7 @@ def main():
         for b0, b1, dt in pool.imap_unordered(worker, jobs):
             print(f"  frames {b0}-{b1}: {dt:.0f}s ({(b1 - b0) / dt:.1f} fps/worker)", flush=True)
     lst = work / "list.txt"
-    lst.write_text("".join(f"file '{j[4].resolve()}'\n" for j in jobs))
+    lst.write_text("".join(f"file '{j[4].name}'\n" for j in jobs), encoding="utf-8")
     out = pathlib.Path(a.out)
     out = (out if out.is_absolute() else proj / out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)

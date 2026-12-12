@@ -1,6 +1,32 @@
-<h1 align="center">Cinematic Skill</h1>
+<h1 align="center">FilmStudio</h1>
 
-<p align="center">Narrated cinematic films, built entirely from code, by your coding agent.</p>
+<p align="center">An archive-first documentary studio for your coding agent.</p>
+
+## Make a documentary
+
+FilmStudio finds real archive images, records their credits, and adds AI illustrations when
+a shot needs an explanatory visual. The same timeline produces the video, timed script,
+SRT and an OpenMontage cut list. Run the following from the checkout with Python and FFmpeg installed.
+
+```powershell
+python -m venv .venv
+$python = './.venv/Scripts/python.exe'
+& $python -m pip install -r requirements.txt
+& $python filmstudio.py new projects/my-film --title "Wright first flight 1903"
+& $python filmstudio.py plan projects/my-film
+& $python filmstudio.py source projects/my-film opening "File:First flight3.jpg"
+& $python filmstudio.py build projects/my-film
+```
+
+The new project starts with a ten-second shot. Edit `timeline.json` to add shots,
+captions, and a target runtime. Use `source-url` for an image from NASA or another
+archive when you already have its source page and reuse terms. `build` downloads selected
+archive images and writes the results under the project's `out` folder.
+
+In Codex, describe the topic, runtime and narration preference. The project workflow uses
+ImageGen for illustration briefs and imports approved images with an on-screen
+**AI-generated illustration** label. The command line can plan and import those images without
+requiring an API key. Existing documentary photographs stay credited to their archives.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat" alt="MIT License" /></a>
@@ -27,7 +53,7 @@ Nothing is generated video. Every frame is drawn by code (Skia, in Python), so t
 
 <sub>Left: the final frame of "Twelve Seconds", the 90 second documentary that ships as the worked example, made from seven public-domain photos. Right: the starter explainer that every new project begins as.</sub>
 
-## Install
+## Original Cinematic Skill installation options
 
 ```bash
 npx skills add Moh4696/cinematic-skill
@@ -82,6 +108,40 @@ pip install -r requirements.txt      # skia-python, numpy, pillow (scipy optiona
 ```
 
 ffmpeg must be on your PATH. The skill's `check_setup.py` checks everything and says what's missing.
+
+### Windows setup from a checkout
+
+Run these commands in PowerShell from the repository folder. Install FFmpeg first if `ffmpeg -version` fails.
+
+```powershell
+python -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r requirements.txt
+& $python .\skills\cinematic-film\scripts\check_setup.py
+```
+
+The scratch narration uses an installed Windows Speech voice when `say` and `espeak-ng` are unavailable. Use `--voice` with the name of an installed voice to select a different one.
+
+### Archive documentaries without narration
+
+FilmStudio can edit real photographs and footage from a shot timeline without a voice track.
+The montage workflow uses an asset manifest, exact shot lengths, slow camera moves over stills,
+source labels, optional instrumental music, and timed on-screen text. It exports an MP4, a
+timed Markdown script, an SRT, image credits, and a cut list using OpenMontage's edit-decisions schema.
+The cut list is an interchange file for basic cuts and subtitle timing. FilmStudio retains its
+exact camera moves and title styling in the project timeline.
+
+```powershell
+$python = './.venv/Scripts/python.exe'
+& $python ./projects/roman-first-light/prepare_media.py
+& $python ./filmstudio.py build ./projects/roman-first-light
+```
+
+Edit the example's `timeline.json` and `assets.json` to change the story or sources. Add
+`--preview 2` to render only the opening two shots. Use `--clean` to export a video
+with separate captions for YouTube. The original narrated scene renderer remains available.
+
+See the [OpenMontage documentary montage workflow](https://github.com/OpenMontageInc/OpenMontage/tree/816c0f8aa4ab23ca1b0363282592a6441a1efd28/skills/pipelines/documentary-montage).
 
 ## What it makes
 

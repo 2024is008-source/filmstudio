@@ -91,12 +91,12 @@ const files = walk(SKILLS);
 for (const f of files.filter((f) => f.endsWith('.js') || f.endsWith('.mjs'))) {
   try { execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' }); } catch (e) { fail(relative(ROOT, f), String(e.stderr || e).split('\n').slice(0, 3).join(' ')); }
 }
-const py = files.filter((f) => f.endsWith('.py'));
+const py = [...files.filter((f) => f.endsWith('.py')), join(ROOT, 'filmstudio.py')];
 if (py.length) {
   const python = ['python3', 'python'].find((p) => { try { execFileSync(p, ['--version'], { stdio: 'pipe' }); return true; } catch { return false; } });
   if (!python) fail('python', 'python3 not found; cannot check scripts');
   else for (const f of py) {
-    try { execFileSync(python, ['-c', 'import ast,sys; ast.parse(open(sys.argv[1]).read())', f], { stdio: 'pipe' }); }
+    try { execFileSync(python, ['-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())', f], { stdio: 'pipe' }); }
     catch (e) { fail(relative(ROOT, f), String(e.stderr || e).split('\n').slice(-3).join(' ')); }
   }
 }
@@ -106,4 +106,4 @@ if (errors.length) {
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }
-console.log(`ok - ${names.size} skills load, ${manifests.length} manifests agree, ${files.filter((f) => /\.(m?js|py)$/.test(f)).length} scripts parse`);
+console.log(`ok - ${names.size} skills load, ${manifests.length} manifests agree, ${files.filter((f) => /\.m?js$/.test(f)).length + py.length} scripts parse`);

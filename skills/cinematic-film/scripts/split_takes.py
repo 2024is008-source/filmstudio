@@ -106,7 +106,7 @@ def main():
     ap.add_argument("--take-gap", type=float, default=1.0, help="silence after the last line of a take (s)")
     a = ap.parse_args()
     proj = pathlib.Path(a.project)
-    script = json.loads((proj / "script.json").read_text())
+    script = json.loads((proj / "script.json").read_text(encoding="utf-8"))
     tdir, odir = proj / "audio" / "takes", proj / "audio" / "lines"
     odir.mkdir(parents=True, exist_ok=True)
     ov = proj / "audio" / "overrides.json"

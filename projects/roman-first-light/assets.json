@@ -1,0 +1,106 @@
+{
+  "lmc": {
+    "file": "media/lmc.jpg",
+    "title": "Large Magellanic Cloud core",
+    "kind": "image",
+    "url": "https://www.nasa.gov/wp-content/uploads/2026/12/lmc-crop.jpg?resize=2400,1350",
+    "source": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda, Maxime Rizzo"
+  },
+  "carina": {
+    "file": "media/carina.jpg",
+    "title": "Carina Nebula Complex",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg?fit=clip&w=3000",
+    "source": "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Joseph DePasquale, Alyssa Pagan, Robert Hurt, Dario Fadda, Maxime Rizzo"
+  },
+  "orion": {
+    "file": "media/orion.jpg",
+    "title": "Orion Nebula",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?fit=clip&w=3000",
+    "source": "https://science.nasa.gov/asset/roman/orion-nebula/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Joseph DePasquale, Robert Hurt, Alyssa Pagan, Dario Fadda, Maxime Rizzo"
+  },
+  "fornax": {
+    "file": "media/fornax.jpg",
+    "title": "Fornax A and NGC 1317",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M90ZZTSTZEH4SZN6SVCJZVN4.jpg?fit=clip&w=3000",
+    "source": "https://science.nasa.gov/asset/roman/fornax-a/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda, Maxime Rizzo"
+  },
+  "abell": {
+    "file": "media/abell.jpg",
+    "title": "Galaxy cluster Abell 3128",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M8YEM6DKGDVYNZAXYC0F3DBX.jpg?fit=clip&w=3000",
+    "source": "https://science.nasa.gov/asset/roman/abell-3128/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Robert Hurt, Alyssa Pagan, Joseph DePasquale, Dario Fadda, Vihang Mehta, Maxime Rizzo"
+  },
+  "lensing": {
+    "file": "media/lensing.jpg",
+    "title": "Abell 3128 lensing reference image",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M8Q2NGCTSKPBMNEGQDMQS75N.jpg?fit=clip&w=2400",
+    "source": "https://science.nasa.gov/asset/roman/searching-for-dark-matter-in-galaxy-cluster-abell-3128/",
+    "credit": "NASA, STScI, Caltech/IPAC"
+  },
+  "bulge": {
+    "file": "media/bulge.jpg",
+    "title": "Milky Way core",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg?fit=clip&w=3000",
+    "source": "https://science.nasa.gov/asset/roman/galactic-center/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda, Maxime Rizzo"
+  },
+  "beta": {
+    "file": "media/beta.mp4",
+    "title": "Beta Carinae: Roman coronagraph sequence",
+    "kind": "video",
+    "url": "https://assets.science.nasa.gov/content/dam/science/missions/rst/science/first-images/beta-carinae/Coronagraph%20CLIP.mp4",
+    "source": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+    "credit": "NASA, JPL, Caltech/IPAC, STScI; processing: Garreth Ruane, Joon Seo, Robert Hurt"
+  },
+  "beta-still": {
+    "file": "media/beta-still.jpg",
+    "title": "Beta Carinae coronagraph sequence, still frame",
+    "kind": "image",
+    "url": "https://assets.science.nasa.gov/content/dam/science/missions/rst/science/first-images/beta-carinae/Coronagraph%20CLIP.mp4",
+    "source": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+    "credit": "NASA, JPL, Caltech/IPAC, STScI; processing: Garreth Ruane, Joon Seo, Robert Hurt"
+  },
+  "launch": {
+    "file": "media/launch.jpg",
+    "title": "Roman launches aboard Falcon Heavy",
+    "kind": "image",
+    "url": "https://images-assets.nasa.gov/image/NHQ20260830_admin_0002/NHQ20260830_admin_0002~large.jpg",
+    "source": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/",
+    "credit": "NASA/John Kraus"
+  },
+  "telescope": {
+    "file": "media/telescope.jpg",
+    "title": "Roman observatory in the clean room",
+    "kind": "image",
+    "url": "https://www.nasa.gov/wp-content/uploads/2026/11/54963457618-23b91802ea-k-1.jpg",
+    "source": "https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/",
+    "credit": "NASA/Jolearra Tshiteya"
+  },
+  "first": {
+    "file": "media/first.jpg",
+    "title": "Collage of Roman's first images",
+    "kind": "image",
+    "url": "https://www.nasa.gov/wp-content/uploads/2026/12/roman-first-7.jpg?resize=2400,1350",
+    "source": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+    "credit": "NASA, STScI, Caltech/IPAC; processing: Robert Hurt, Alyssa Pagan, Joseph DePasquale, Dario Fadda, Vihang Mehta, Maxime Rizzo, Garreth Ruane, Joon Seo"
+  },
+  "hubble": {
+    "file": "media/hubble.jpg",
+    "title": "Hubble image of the HP Tau star system",
+    "kind": "image",
+    "url": "https://science.nasa.gov/wp-content/uploads/2024/05/hubble-hptau-wfc3-1-flat-finalok-sm.jpg?resize=2048,1918",
+    "source": "https://science.nasa.gov/image-detail/hubble-hptau-wfc3-1-flat-finalok/",
+    "credit": "NASA, ESA, G. Duchêne (Université de Grenoble I); image processing: Gladys Kober (NASA/Catholic University of America)"
+  }
+}

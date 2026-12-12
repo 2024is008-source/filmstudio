@@ -72,9 +72,13 @@ def show(pages):
         print(f"[{ok}] {d['title']}\n        {d['w']}x{d['h']}  {d['license'] or 'no licence field'}  {d['credit'][:60]}  {d['date'][:20]}\n        {d['desc'][:120]}")
 
 
+def search_pages(query, limit):
+    r = api(action="query", generator="search", gsrsearch=query, gsrnamespace=6, gsrlimit=limit, **IIPROP)
+    return sorted((r.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 0))
+
+
 def cmd_search(a):
-    r = api(action="query", generator="search", gsrsearch=a.query, gsrnamespace=6, gsrlimit=a.limit, **IIPROP)
-    show(sorted((r.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 0)))
+    show(search_pages(a.query, a.limit))
 
 
 def cmd_category(a):

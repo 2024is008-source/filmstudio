@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--project", required=True)
     a = ap.parse_args()
     proj = pathlib.Path(a.project)
-    script = json.loads((proj / "script.json").read_text())
+    script = json.loads((proj / "script.json").read_text(encoding="utf-8"))
     tp = proj / "audio" / "timing.json"
     timing = {s["id"]: s for s in json.loads(tp.read_text())["segments"]} if tp.exists() else {}
     lines = [(t["take"], l) for t in script["takes"] for l in t["lines"]]
@@ -75,7 +75,7 @@ def main():
     body = "\n".join(rows) + "\n"
     if warn:
         body += "\n## Lint\n\n" + "\n".join(f"- {w}" for w in warn) + "\n"
-    (proj / "beats.md").write_text(head + body)
+    (proj / "beats.md").write_text(head + body, encoding="utf-8")
     print(f"beats.md: {len(lines)} beats, {mmss(total)} ({'timed' if timing else 'estimated'}), {len(warn)} warning(s)")
     for w in warn:
         print("  " + w)
